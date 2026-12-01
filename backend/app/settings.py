@@ -23,6 +23,7 @@ class Settings:
     llm_provider: str = field(default_factory=lambda: os.getenv("LLM_PROVIDER", "anthropic").lower())
     anthropic_api_key: str | None = field(default_factory=lambda: os.getenv("ANTHROPIC_API_KEY") or None)
     openai_api_key: str | None = field(default_factory=lambda: os.getenv("OPENAI_API_KEY") or None)
+    groq_api_key: str | None = field(default_factory=lambda: os.getenv("GROQ_API_KEY") or None)
     coach_model: str = field(default_factory=lambda: os.getenv("COACH_MODEL", "claude-opus-5-5"))
     persona_model: str = field(default_factory=lambda: os.getenv("PERSONA_MODEL", "claude-sonnet-5-5"))
     # Safety classifier and LLM judge default to the coach model unless overridden.

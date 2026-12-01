@@ -1,4 +1,6 @@
-"""Provider-agnostic LLM calls: Anthropic, OpenAI, or a deterministic mock for tests/offline dev.
+"""Provider-agnostic LLM calls: Anthropic, OpenAI, Groq, or a deterministic mock for tests/offline dev.
+
+Groq exposes an OpenAI-compatible API, so it goes through the OpenAI client with Groq's base URL.
 
 Every call is independent (fresh context) unless the caller passes a message history.
 
@@ -52,13 +54,23 @@ def _anthropic():
     return _clients["anthropic"]
 
 
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+
+
 def _openai():
-    if "openai" not in _clients:
+    provider = _provider()
+    if provider not in _clients:
         import openai
 
         s = settings_mod.settings
-        _clients["openai"] = openai.OpenAI(api_key=s.openai_api_key, timeout=s.llm_timeout, max_retries=0)
-    return _clients["openai"]
+        if provider == "groq":
+            if not s.groq_api_key:
+                raise LLMError("LLM_PROVIDER=groq but GROQ_API_KEY is not set")
+            kwargs = {"api_key": s.groq_api_key, "base_url": GROQ_BASE_URL}
+        else:
+            kwargs = {"api_key": s.openai_api_key}
+        _clients[provider] = openai.OpenAI(timeout=s.llm_timeout, max_retries=0, **kwargs)
+    return _clients[provider]
 
 
 def reset_clients() -> None:
@@ -81,9 +93,9 @@ def chat(
         return _mock(system or "", messages, model, purpose)
     if provider == "anthropic":
         return _anthropic_chat(system, messages, model, max_tokens, effort)
-    if provider == "openai":
+    if provider in ("openai", "groq"):
         return _openai_chat(system, messages, model, temperature, max_tokens)
-    raise LLMError(f"Unknown LLM_PROVIDER {provider!r} (use anthropic, openai or mock)")
+    raise LLMError(f"Unknown LLM_PROVIDER {provider!r} (use anthropic, openai, groq or mock)")
 
 
 def _anthropic_chat(system, messages, model, max_tokens, effort) -> LLMResult:
@@ -140,7 +152,8 @@ def _openai_chat(system, messages, model, temperature, max_tokens) -> LLMResult:
     except openai.APIConnectionError as e:
         raise LLMError(f"OpenAI connection error: {e}") from e
     choice = resp.choices[0]
-    text = (choice.message.content or "").strip()
+    # Some open models (e.g. Qwen on Groq) put their reasoning inline in <think> tags.
+    text = re.sub(r"<think>.*?</think>", "", choice.message.content or "", flags=re.S).strip()
     if not text:
         raise LLMError(f"Empty response (finish_reason={choice.finish_reason})")
     return LLMResult(text=text, model=resp.model or model, temperature_applied=applied)
