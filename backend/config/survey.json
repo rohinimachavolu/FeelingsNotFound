@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1ed1a7c7aa",
+  "version": "92d82c9fbc",
   "source": "docs/survey_items.md",
   "conditions": [
     "NEUTRAL",
@@ -2245,7 +2245,7 @@
           ],
           "type": "single",
           "text": "Did you answer honestly and pay attention throughout?",
-          "help": "your payment is not affected"
+          "help": "please be honest; your answer won't count against you"
         }
       ]
     }

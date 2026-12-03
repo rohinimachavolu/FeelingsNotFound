@@ -191,7 +191,7 @@ Shown four times, once after each of Messages A–D. Instruction before each mes
 **Attention and quality checks**
 
 - Z_ATTN2. What was the setback you wrote about mainly related to? Exercise / Eating habits / Sleep / Stress / Screen time / Other (flag if it differs from P_GOALTYPE)
-- Z_HONEST. Did you answer honestly and pay attention throughout? Yes / No (your payment is not affected)
+- Z_HONEST. Did you answer honestly and pay attention throughout? Yes / No (please be honest; your answer won't count against you)
 
 **Debrief** (shown after the last question)
 
