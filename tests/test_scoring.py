@@ -19,20 +19,20 @@ def test_every_R_item_in_markdown_is_reverse_scored_in_config():
 def test_reverse_scoring_uses_8_minus_raw():
     s = get_survey()
     assert s.reverse_constant == 8
-    assert score_item(s, "P_MOT3", 2) == 6
-    assert score_item(s, "P_MOT3", "7") == 1
-    assert score_item(s, "P_MOT1", 2) == 2
+    assert score_item(s, "M_MOT2", 2) == 6
+    assert score_item(s, "M_MOT2", "7") == 1
+    assert score_item(s, "M_MOT1", 2) == 2
     assert score_item(s, "M_STAB2", 1) == 7
-    assert score_item(s, "P_MOT1", None) is None
+    assert score_item(s, "M_MOT1", None) is None
 
 
 def test_scale_means_apply_reverse_scoring():
     s = get_survey()
-    v = {"P_MOT1": 6, "P_MOT2": 7, "P_MOT3": 2}  # P_MOT3 (R) -> 6
-    assert scale_scores(s, "P", v)["MOT"] == round((6 + 7 + 6) / 3, 4)
-    sc = {"P_SC1": 5, "P_SC2": 5, "P_SC3": 5, "P_SC4": 1, "P_SC5": 1, "P_SC6": 1}  # R items -> 7
-    assert scale_scores(s, "P", sc)["SC"] == 6.0
-    assert scale_scores(s, "P", {"P_MOT1": 6})["MOT"] is None  # incomplete scale -> missing
+    v = {"M_MOT1": 6, "M_MOT2": 2, "M_MOT3": 7}  # M_MOT2 (R) -> 6
+    assert scale_scores(s, "M", v)["MOT"] == round((6 + 6 + 7) / 3, 4)
+    sh = {"M_SHAME1": 2, "M_SHAME2": 3, "M_SHAME3": 4}
+    assert scale_scores(s, "M", sh)["SHAME"] == 3.0
+    assert scale_scores(s, "M", {"M_MOT1": 6})["MOT"] is None  # incomplete scale -> missing
 
 
 def test_change_scores_f_minus_m_after_reverse():

@@ -207,7 +207,7 @@ def mock_answers(questions: list[dict], rng: random.Random) -> dict:
         if t in ("likert", "slider"):
             out[q["code"]] = rng.randint(q["min"], q["max"])
         elif t == "single":
-            opts = [o for o in q["options"] if o not in ("No", "Prefer not to say")] if q["code"].startswith(("P0", "P_SCR1", "P_SCR2")) else q["options"]
+            opts = [o for o in q["options"] if o not in ("No", "Prefer not to say")] if q["code"].startswith(("P0", "P_SCR2", "P_SCR4")) else q["options"]
             if q["code"] == "P_SCR3":
                 opts = ["No"]
             out[q["code"]] = rng.choice(opts)

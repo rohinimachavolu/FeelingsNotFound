@@ -135,8 +135,6 @@ def _message_rows(survey: Survey, d: dict) -> list[dict]:
         frow.update(change_scores(survey, single, fvals))
         rank = d["by_pos"].get(pos, {}).get("Z_RANK")
         frow["Z_RANK"] = rank
-        frow["Z_BEST_this"] = (int(single.get("Z_BEST") == m["display_label"]) if single.get("Z_BEST") else None)
-        frow["Z_WORST_this"] = (int(single.get("Z_WORST") == m["display_label"]) if single.get("Z_WORST") else None)
         rows.append(frow)
     return rows
 
@@ -150,12 +148,7 @@ def _participant_columns(survey: Survey, d: dict) -> dict:
 
 
 def _z_columns(survey: Survey, d: dict) -> dict:
-    row = _item_columns(survey, ["Z"], d["single"])
-    by_label = {m["display_label"]: m["condition"] for m in d["messages"]}
-    for code in ("Z_BEST", "Z_WORST"):
-        if code in row:
-            row[f"{code}_condition"] = by_label.get(row[code]) if row[code] else None
-    return row
+    return _item_columns(survey, ["Z"], d["single"])
 
 
 def _to_csv(rows: list[dict]) -> str:

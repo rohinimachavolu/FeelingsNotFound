@@ -114,7 +114,7 @@ def plan_personas(n: int, survey: Survey, seed: int) -> list[dict]:
     return plans
 
 
-CARD_KEYS = {"name", "gender", "country", "is_student", "occupation_and_life", "goal_text", "uses_app_or_tracker",
+CARD_KEYS = {"name", "gender", "occupation_and_life", "goal_text",
              "ai_chatbot_use", "attitude_to_ai", "inner_voice"}
 
 
@@ -160,8 +160,6 @@ def questions_for_state(survey: Survey, state: dict) -> list[dict]:
     for q in qs:
         if q["type"] == "rank":
             q["labels"] = [m["label"] for m in state.get("messages", [])]
-        if q["code"] in ("Z_BEST", "Z_WORST"):
-            q["note"] = "Options refer to Message A, B, C, D."
     return qs
 
 

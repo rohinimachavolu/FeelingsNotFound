@@ -16,11 +16,8 @@ Return a JSON object with exactly these keys:
 {
   "name": "first name only",
   "gender": "woman | man | non-binary",
-  "country": "country they live in",
-  "is_student": true or false,
   "occupation_and_life": "one or two sentences about their daily life, work and responsibilities",
   "goal_text": "their goal in one or two sentences, in their own words",
-  "uses_app_or_tracker": "Yes | No | I used to",
   "ai_chatbot_use": "Never | Rarely | Monthly | Weekly | Daily",
   "attitude_to_ai": "one sentence on how they feel about AI tools giving health advice",
   "inner_voice": "two or three sentences, in their own voice, showing what typically goes through their head after a slip"

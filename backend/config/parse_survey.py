@@ -66,7 +66,7 @@ DEFAULT_TEXTS = {
     "debrief": "",  # filled from the markdown
     "scale_instructions": {
         "agree": "How much do you agree or disagree with each statement?",
-        "amount": "How much does each statement describe how you feel right now?",
+        "amount": "How true is each statement for you?",
     },
     "page_titles": {},
     "page_instructions": {},
@@ -171,7 +171,8 @@ def parse_item(code: str, body: str, section: str, block_scale: dict | None, rul
             item["attention"] = {"type": "correct_value", "correct": val}
         elif tag == "anchors":
             item["anchors"] = val
-            item["scale_kind"] = "amount" if 1 in val and val[1].lower().startswith("not at all") else "custom"
+            # Anchors on a single item belong to that question, so no shared block instruction above it.
+            item["scale_kind"] = "custom"
         elif tag == "rank":
             kind = "rank"
         elif tag == "manip":

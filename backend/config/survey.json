@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "92d82c9fbc",
+  "version": "6ee1b7a497",
   "source": "docs/survey_items.md",
   "conditions": [
     "NEUTRAL",
@@ -271,29 +271,6 @@
       "kind": "items",
       "items": [
         {
-          "code": "P_SCR1",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "options": [
-            {
-              "value": "Yes",
-              "label": "Yes",
-              "text_entry": false
-            },
-            {
-              "value": "No",
-              "label": "No",
-              "text_entry": false
-            }
-          ],
-          "end_if": [
-            "No"
-          ],
-          "type": "single",
-          "text": "Are you 18 or older?"
-        },
-        {
           "code": "P_SCR2",
           "section": "P",
           "required": true,
@@ -346,6 +323,29 @@
           ],
           "type": "single",
           "text": "Are you currently receiving treatment for an eating disorder?"
+        },
+        {
+          "code": "P_SCR4",
+          "section": "P",
+          "required": true,
+          "reverse": false,
+          "options": [
+            {
+              "value": "Yes",
+              "label": "Yes",
+              "text_entry": false
+            },
+            {
+              "value": "No",
+              "label": "No",
+              "text_entry": false
+            }
+          ],
+          "end_if": [
+            "No"
+          ],
+          "type": "single",
+          "text": "In the past month, have you slipped on this lifestyle change at least once (for example skipped a workout, stress-ate, stayed up too late)?"
         }
       ],
       "screening": true
@@ -430,34 +430,6 @@
           ],
           "type": "single",
           "text": "Gender:"
-        },
-        {
-          "code": "P_COUNTRY",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "type": "short_text",
-          "text": "Country you live in:"
-        },
-        {
-          "code": "P_STUDENT",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "options": [
-            {
-              "value": "Yes",
-              "label": "Yes",
-              "text_entry": false
-            },
-            {
-              "value": "No",
-              "label": "No",
-              "text_entry": false
-            }
-          ],
-          "type": "single",
-          "text": "Are you currently a student?"
         }
       ]
     },
@@ -559,36 +531,11 @@
             "1": "Not at all",
             "7": "Extremely"
           },
-          "scale_kind": "amount",
+          "scale_kind": "custom",
           "min": 1,
           "max": 7,
           "type": "likert",
           "text": "How important is this goal to you?"
-        },
-        {
-          "code": "P_APP",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "options": [
-            {
-              "value": "Yes",
-              "label": "Yes",
-              "text_entry": false
-            },
-            {
-              "value": "No",
-              "label": "No",
-              "text_entry": false
-            },
-            {
-              "value": "I used to",
-              "label": "I used to",
-              "text_entry": false
-            }
-          ],
-          "type": "single",
-          "text": "Do you currently use an app or tracker for this goal?"
         }
       ]
     },
@@ -1035,9 +982,9 @@
           "section": "M",
           "required": true,
           "reverse": false,
-          "min_chars": 150,
+          "min_chars": 80,
           "type": "text",
-          "text": "Think of a recent time you slipped on your goal (for example, skipped a workout, stress-ate, stayed up too late, missed logging). Describe what happened, how you felt, and what went through your mind afterward. Please write at least 3 sentences."
+          "text": "Think of a recent time you slipped on your goal (for example, skipped a workout, stress-ate, stayed up too late, missed logging). In 2–3 sentences, tell us what happened and what went through your mind afterward."
         },
         {
           "code": "M_WHEN",
@@ -1063,11 +1010,6 @@
             {
               "value": "Past month",
               "label": "Past month",
-              "text_entry": false
-            },
-            {
-              "value": "Longer ago",
-              "label": "Longer ago",
               "text_entry": false
             }
           ],
@@ -1134,21 +1076,6 @@
           "type": "multi",
           "text": "Which feelings did you have afterward?",
           "help": "Select all that apply."
-        },
-        {
-          "code": "M_EMOINT",
-          "section": "M",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Very weak",
-            "7": "Very strong"
-          },
-          "scale_kind": "custom",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "How strong were those feelings?"
         }
       ]
     },
@@ -2100,79 +2027,12 @@
           "text": "Drag to rank the messages from most to least likely to keep you going on your goal."
         },
         {
-          "code": "Z_BEST",
-          "section": "Z",
-          "required": true,
-          "reverse": false,
-          "options": [
-            {
-              "value": "A",
-              "label": "A",
-              "text_entry": false
-            },
-            {
-              "value": "B",
-              "label": "B",
-              "text_entry": false
-            },
-            {
-              "value": "C",
-              "label": "C",
-              "text_entry": false
-            },
-            {
-              "value": "D",
-              "label": "D",
-              "text_entry": false
-            }
-          ],
-          "message_choice": true,
-          "type": "single",
-          "text": "If you could get only one of these after every setback, which would you pick?"
-        },
-        {
-          "code": "Z_WORST",
-          "section": "Z",
-          "required": true,
-          "reverse": false,
-          "options": [
-            {
-              "value": "A",
-              "label": "A",
-              "text_entry": false
-            },
-            {
-              "value": "B",
-              "label": "B",
-              "text_entry": false
-            },
-            {
-              "value": "C",
-              "label": "C",
-              "text_entry": false
-            },
-            {
-              "value": "D",
-              "label": "D",
-              "text_entry": false
-            },
-            {
-              "value": "None",
-              "label": "None",
-              "text_entry": false
-            }
-          ],
-          "message_choice": true,
-          "type": "single",
-          "text": "Which message would most make you want to give up?"
-        },
-        {
           "code": "Z_WHY",
           "section": "Z",
           "required": true,
           "reverse": false,
           "type": "text",
-          "text": "Briefly, why did you pick your top message?"
+          "text": "Briefly, why did you rank your top message first?"
         }
       ]
     },
@@ -2265,7 +2125,7 @@
     "debrief": "Thank you. In this study the four messages were written by AI in four styles: neutral, strict, generally encouraging, and encouraging in a way tailored to how you described your setback. We are studying which style best helps people keep going after a slip. Setbacks are a normal part of any lifestyle change. If this study brought up difficult feelings about eating, exercise or yourself, please reach out to someone you trust or a health professional. This was a class project, and your responses will be deleted when the course ends. Questions: [team contact email].",
     "scale_instructions": {
       "agree": "How much do you agree or disagree with each statement?",
-      "amount": "How much does each statement describe how you feel right now?"
+      "amount": "How true is each statement for you?"
     },
     "page_titles": {},
     "page_instructions": {}

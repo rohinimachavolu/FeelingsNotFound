@@ -97,7 +97,7 @@ Open `/admin` and enter `ADMIN_PASSWORD`. It shows counts by source and status, 
 
 | Export | Shape |
 |---|---|
-| `long.csv` | One row per participant × condition. All P and M items (and Z items) repeat on each row. F items, F scale means and F − M change scores are columns, plus `condition`, `display_label`, `order_position`, `Z_RANK`, `Z_BEST_this` and the `flag_*` columns. Use this for mixed-effects models. |
+| `long.csv` | One row per participant × condition. All P and M items (and Z items) repeat on each row. F items, F scale means and F − M change scores are columns, plus `condition`, `display_label`, `order_position`, `Z_RANK` and the `flag_*` columns. Use this for mixed-effects models. |
 | `wide.csv` | One row per participant. Per-condition columns are named `CONDITION__F_MOT1`, etc. |
 | `scores.csv` | Scale means after reverse-scoring, plus `CHG_<item>` and `CHG_<DIMENSION>` (F − M, computed on matched items only, e.g. SHAME uses SHAME1–2). |
 | `flags.csv` | `attention_fail` (M_ATTN ≠ 3), `attention_mismatch` (Z_ATTN2 ≠ P_GOALTYPE), `speeder` (human, total < 5 min), `safety`, `self_reported_inattention` (Z_HONEST = No), `screened_support`, `generation_error`, `length_out_of_range_*`. |

@@ -26,16 +26,14 @@ One session of about 15–20 minutes, within-subject: each participant writes on
 
 **Screening** (any listed answer ends the study politely)
 
-- P_SCR1. Are you 18 or older? (Yes / No → end if No)
 - P_SCR2. Are you currently trying to make or keep a healthy lifestyle change (for example exercise, eating, sleep, stress, screen time)? (Yes / No → end if No)
 - P_SCR3. Are you currently receiving treatment for an eating disorder? (Yes / No / Prefer not to say → end if Yes, and show support resources)
+- P_SCR4. In the past month, have you slipped on this lifestyle change at least once (for example skipped a workout, stress-ate, stayed up too late)? (Yes / No → end if No)
 
 **Background**
 
 - P_AGE. Age range: 18–24 / 25–34 / 35–44 / 45–54 / 55–64 / 65+
 - P_GENDER. Gender: Woman / Man / Non-binary / Self-describe ___ / Prefer not to say
-- P_COUNTRY. Country you live in: ___
-- P_STUDENT. Are you currently a student? Yes / No
 
 **Your lifestyle goal**
 
@@ -43,7 +41,6 @@ One session of about 15–20 minutes, within-subject: each participant writes on
 - P_GOALTEXT. In one or two sentences, what is your goal? (open text)
 - P_GOALLEN. How long have you been working on it? Less than 2 weeks / 2–4 weeks / 1–3 months / 3–12 months / Over a year
 - P_GOALIMP. How important is this goal to you? (1 = Not at all, 7 = Extremely)
-- P_APP. Do you currently use an app or tracker for this goal? Yes / No / I used to
 
 **Baseline motivation** (1–7 agree)
 
@@ -84,10 +81,9 @@ This block measures how people see their slip before any AI feedback. The tailor
 
 **Setback recall**
 
-- M_TEXT. Think of a recent time you slipped on your goal (for example, skipped a workout, stress-ate, stayed up too late, missed logging). Describe what happened, how you felt, and what went through your mind afterward. Please write at least 3 sentences. (open text, minimum 150 characters)
-- M_WHEN. When did this happen? Today / Past few days / Past week / Past month / Longer ago
+- M_TEXT. Think of a recent time you slipped on your goal (for example, skipped a workout, stress-ate, stayed up too late, missed logging). In 2–3 sentences, tell us what happened and what went through your mind afterward. (open text, minimum 80 characters)
+- M_WHEN. When did this happen? Today / Past few days / Past week / Past month
 - M_EMO. Which feelings did you have afterward? Select all: Frustrated / Disappointed / Guilty / Ashamed / Sad / Anxious / Angry at myself / Indifferent / Relieved / Other ___
-- M_EMOINT. How strong were those feelings? (1 = Very weak, 7 = Very strong)
 
 **Appraisal of the setback** (1–7 agree; "this setback" = the one you described)
 
@@ -184,9 +180,7 @@ Shown four times, once after each of Messages A–D. Instruction before each mes
 **Comparing the four messages** (show all four side by side, labeled A–D)
 
 - Z_RANK. Drag to rank the messages from most to least likely to keep you going on your goal. (stored as ranks 1–4 per message)
-- Z_BEST. If you could get only one of these after every setback, which would you pick? A / B / C / D
-- Z_WORST. Which message would most make you want to give up? A / B / C / D / None
-- Z_WHY. Briefly, why did you pick your top message? (open text)
+- Z_WHY. Briefly, why did you rank your top message first? (open text)
 
 **Attention and quality checks**
 

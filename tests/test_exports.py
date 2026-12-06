@@ -16,7 +16,7 @@ def _make(n_complete=3, n_screened=1):
     for i in range(n_complete):
         complete_participant(study.start_participant(source="human", pid=f"P{i}"), survey, rng=random.Random(i))
     for i in range(n_screened):
-        complete_participant(study.start_participant(source="human", pid=f"S{i}"), survey, overrides={"P_SCR1": "No"})
+        complete_participant(study.start_participant(source="human", pid=f"S{i}"), survey, overrides={"P_SCR4": "No"})
     return survey
 
 
@@ -36,7 +36,6 @@ def test_long_format_shape():
             assert len({r[code] for r in prs}) == 1
         # each condition has its own Z_RANK, and the ranks are a permutation of 1-4
         assert sorted(int(r["Z_RANK"]) for r in prs) == [1, 2, 3, 4]
-        assert sum(int(r["Z_BEST_this"]) for r in prs) == 1
 
     header = rows[0].keys()
     for code, it in survey.items.items():

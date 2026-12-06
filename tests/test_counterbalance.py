@@ -61,7 +61,7 @@ def test_row_assigned_only_at_generation():
     from tests.conftest import complete_participant
 
     survey = get_survey()
-    complete_participant(study.start_participant(), survey, overrides={"P_SCR1": "No"})          # screened out
+    complete_participant(study.start_participant(), survey, overrides={"P_SCR4": "No"})          # screened out
     complete_participant(study.start_participant(), survey, overrides={"P_SCR3": "Yes"})         # support page
     complete_participant(study.start_participant(), survey, stop_at="M_setback_recall")          # abandoned
     complete_participant(study.start_participant(), survey, stop_at="GENERATE")                  # reached M end only
