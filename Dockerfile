@@ -1,5 +1,5 @@
 # ---- build the React frontend ----
-FROM node:22-alpine AS frontend
+FROM node:22-slim AS frontend
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
