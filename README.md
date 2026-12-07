@@ -168,7 +168,7 @@ The tests cover:
 
 The single `Dockerfile` builds the frontend and serves everything from one uvicorn process.
 
-- **Render.** Push the repo and create a Blueprint from `render.yaml` (Docker, health check `/api/health`, 1 GB disk at `/data`). Then set `ANTHROPIC_API_KEY` and `ADMIN_PASSWORD` in the dashboard.
+- **Render.** Push the repo and create a Blueprint from `render.yaml` (Docker, health check `/api/health`, 1 GB disk at `/data`). Then set `GROQ_API_KEY` and `ADMIN_PASSWORD` in the dashboard (the blueprint uses the Groq provider).
 - **Railway.** Deploy from the repo (it detects the Dockerfile). Add a volume mounted at `/data`, then set `DATABASE_URL=sqlite:////data/study.db`, the API key and `ADMIN_PASSWORD`.
 
 **SQLite must live on a persistent disk or volume.** Without one, every redeploy erases the data. Keep the service at one instance and one worker: participant numbering and the generation lock are in-process.

@@ -12,12 +12,14 @@ services:
       - key: DATABASE_URL
         value: sqlite:////data/study.db
       - key: LLM_PROVIDER
-        value: anthropic
+        value: groq
       - key: COACH_MODEL
-        value: claude-opus-5-5
+        value: openai/gpt-oss-120b
       - key: PERSONA_MODEL
-        value: claude-sonnet-5-5
-      - key: ANTHROPIC_API_KEY
+        value: qwen/qwen3.8-27b
+      - key: COACH_TEMPERATURE
+        value: "0.7"
+      - key: GROQ_API_KEY
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
