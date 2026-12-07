@@ -164,14 +164,17 @@ The tests cover:
 - the debrief support text, "Delete all data", and that no contact-email placeholder is left;
 - markdown/config sync.
 
-## 8. Deploying (Render or Railway)
+## 8. Deploying for free (Render + Neon)
 
-The single `Dockerfile` builds the frontend and serves everything from one uvicorn process.
+The single `Dockerfile` builds the frontend and serves everything from one uvicorn process. Data lives in a free **Neon** Postgres database, so the free Render server can sleep or restart without losing anything.
 
-- **Render.** Push the repo and create a Blueprint from `render.yaml` (Docker, health check `/api/health`, 1 GB disk at `/data`). Then set `GROQ_API_KEY` and `ADMIN_PASSWORD` in the dashboard (the blueprint uses the Groq provider).
-- **Railway.** Deploy from the repo (it detects the Dockerfile). Add a volume mounted at `/data`, then set `DATABASE_URL=sqlite:////data/study.db`, the API key and `ADMIN_PASSWORD`.
+1. **Neon.** The project is linked (`neon.ts`). `npx neon@latest env pull` (or `neon deploy`) writes `DATABASE_URL` (pooled, host ends in `-pooler`) and `DATABASE_URL_UNPOOLED` (direct) into `.env`. You can also copy both from the Neon console under **Connect**.
+2. **Render.** New → Blueprint → this repo, branch `main`. `render.yaml` uses the free plan. Set `GROQ_API_KEY`, `ADMIN_PASSWORD`, `DATABASE_URL` and `DATABASE_URL_UNPOOLED`.
+3. Open the service URL, do one test run, check `/admin`, then use **Delete all data** before sharing.
 
-**SQLite must live on a persistent disk or volume.** Without one, every redeploy erases the data. Keep the service at one instance and one worker: participant numbering and the generation lock are in-process.
+How the app uses Neon: application traffic goes through the pooled URL with psycopg 3 (server-side prepared statements off, because the pooler runs PgBouncer in transaction mode), with `pool_pre_ping` because Neon closes idle connections; tables are created over the direct URL. Groq rate limits (HTTP 429) are waited out for up to 90 s per call instead of failing the participant.
+
+**Free-plan notes.** The Render server sleeps after ~15 minutes without visitors, and the next visitor waits about a minute for it to wake. Keep the service at one instance and one worker: participant numbering and the generation lock are in-process.
 
 ## 9. Safety and data notes
 

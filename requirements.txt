@@ -7,3 +7,4 @@ anthropic==2.10.0
 openai==3.55.0
 numpy==2.4.6
 scikit-learn==1.9.1
+psycopg[binary]==3.2.9

@@ -2,15 +2,13 @@ services:
   - type: web
     name: setbacks-study
     runtime: docker
-    plan: starter            # persistent disks need a paid plan
+    plan: free               # data lives in an external Postgres (e.g. Neon free tier), not on this server
     healthCheckPath: /api/health
-    disk:
-      name: study-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
-      - key: DATABASE_URL
-        value: sqlite:////data/study.db
+      - key: DATABASE_URL           # Neon pooled connection string (host has -pooler)
+        sync: false
+      - key: DATABASE_URL_UNPOOLED  # Neon direct connection string, used only to create tables
+        sync: false
       - key: LLM_PROVIDER
         value: groq
       - key: COACH_MODEL

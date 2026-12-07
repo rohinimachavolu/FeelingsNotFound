@@ -14,11 +14,15 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import random
 import re
+import time
 from dataclasses import dataclass
 
 from . import settings as settings_mod
+
+log = logging.getLogger(__name__)
 
 # Claude models that support the server-side refusal fallback.
 _FALLBACK_MODELS = {"claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-fable-5-2"}
@@ -128,7 +132,41 @@ def _anthropic_chat(system, messages, model, max_tokens, effort) -> LLMResult:
     return LLMResult(text=text, model=getattr(resp, "model", model) or model, temperature_applied=None)
 
 
+RATE_LIMIT_MAX_WAIT = 90  # seconds a single call may spend waiting out rate limits
+
+
+def _retry_after_seconds(err) -> float:
+    """How long the provider asked us to wait (Retry-After header or 'try again in 6.8s')."""
+    headers = getattr(getattr(err, "response", None), "headers", {}) or {}
+    try:
+        return float(headers.get("retry-after"))
+    except (TypeError, ValueError):
+        pass
+    m = re.search(r"try again in (?:(\d+)m)?([\d.]+)(ms|s)", str(err))
+    if m:
+        mins, val, unit = m.groups()
+        secs = float(val) / (1000 if unit == "ms" else 1)
+        return secs + 60 * int(mins or 0)
+    return 5.0
+
+
 def _openai_chat(system, messages, model, temperature, max_tokens) -> LLMResult:
+    import openai
+
+    waited = 0.0
+    while True:
+        try:
+            return _openai_chat_once(system, messages, model, temperature, max_tokens)
+        except openai.RateLimitError as e:
+            wait = min(max(_retry_after_seconds(e), 1.0) + random.uniform(0.5, 2.0), 30.0)
+            if waited + wait > RATE_LIMIT_MAX_WAIT:
+                raise LLMError(f"OpenAI API error 429: rate limited for over {RATE_LIMIT_MAX_WAIT}s: {e.message}") from e
+            log.warning("rate limited by %s; waiting %.1fs", model, wait)
+            time.sleep(wait)
+            waited += wait
+
+
+def _openai_chat_once(system, messages, model, temperature, max_tokens) -> LLMResult:
     import openai
 
     client = _openai()
@@ -147,6 +185,8 @@ def _openai_chat(system, messages, model, temperature, max_tokens) -> LLMResult:
                 resp = client.chat.completions.create(**kwargs)
             else:
                 raise
+    except openai.RateLimitError:
+        raise  # handled (waited out) by _openai_chat
     except openai.APIStatusError as e:
         raise LLMError(f"OpenAI API error {e.status_code}: {e.message}") from e
     except openai.APIConnectionError as e:
