@@ -136,7 +136,8 @@ def test_no_irb_wording_or_unexpected_placeholders():
         assert not re.search(r"\bIRB\b", text), rel
         assert "PLACEHOLDER" not in text, rel
     cfg = (root / "backend/config/survey.json").read_text(encoding="utf-8")
-    assert set(re.findall(r"\[[^\]\n]*email[^\]\n]*\]", cfg)) == {"[team contact email]"}
+    assert not re.findall(r"\[[^\]\n]*email[^\]\n]*\]", cfg)  # no unfilled email placeholder
+    assert "Questions: machavolu.r@northeastern.edu" in cfg
 
 
 def test_admin_delete_all(client):

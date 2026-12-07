@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "6ee1b7a497",
+  "version": "22f10dcfd6",
   "source": "docs/survey_items.md",
   "conditions": [
     "NEUTRAL",
@@ -41,100 +41,72 @@
   "scales": {
     "P": {
       "MOT": [
-        "P_MOT1",
-        "P_MOT2",
-        "P_MOT3"
+        "P_MOT1"
       ],
       "SE": [
-        "P_SE1",
-        "P_SE2",
-        "P_SE3"
+        "P_SE1"
       ],
       "SC": [
         "P_SC1",
-        "P_SC2",
-        "P_SC3",
-        "P_SC4",
-        "P_SC5",
-        "P_SC6"
+        "P_SC2"
       ],
       "QUIT": [
-        "P_QUIT1",
-        "P_QUIT2",
-        "P_QUIT3"
+        "P_QUIT1"
       ],
       "AI": [
-        "P_AI1",
-        "P_AI2"
+        "P_AI1"
       ]
     },
     "M": {
       "STAB": [
-        "M_STAB1",
-        "M_STAB2"
+        "M_STAB1"
       ],
       "CTRL": [
-        "M_CTRL1",
-        "M_CTRL2"
+        "M_CTRL1"
       ],
       "BLAME": [
-        "M_BLAME1",
-        "M_BLAME2"
+        "M_BLAME1"
       ],
       "COPE": [
-        "M_COPE1",
-        "M_COPE2"
+        "M_COPE1"
       ],
       "GLOB": [
         "M_GLOB1"
       ],
       "SHAME": [
-        "M_SHAME1",
-        "M_SHAME2",
-        "M_SHAME3"
+        "M_SHAME1"
       ],
       "GUILT": [
-        "M_GUILT1",
-        "M_GUILT2",
-        "M_GUILT3"
+        "M_GUILT1"
       ],
       "MOT": [
-        "M_MOT1",
-        "M_MOT2",
-        "M_MOT3"
+        "M_MOT1"
       ]
     },
     "F": {
       "STAB": [
-        "F_STAB1",
-        "F_STAB2"
+        "F_STAB1"
       ],
       "CTRL": [
-        "F_CTRL1",
-        "F_CTRL2"
+        "F_CTRL1"
       ],
       "BLAME": [
-        "F_BLAME1",
-        "F_BLAME2"
+        "F_BLAME1"
       ],
       "COPE": [
-        "F_COPE1",
-        "F_COPE2"
+        "F_COPE1"
       ],
       "GLOB": [
         "F_GLOB1"
       ],
       "SHAME": [
-        "F_SHAME1",
-        "F_SHAME2"
+        "F_SHAME1"
       ],
       "GUILT": [
         "F_GUILT1"
       ],
       "MOT": [
-        "F_MOT1",
-        "F_MOT2",
-        "F_MOT3"
+        "F_MOT1"
       ]
     }
   },
@@ -145,18 +117,8 @@
       "scale": "STAB"
     },
     {
-      "f": "F_STAB2",
-      "m": "M_STAB2",
-      "scale": "STAB"
-    },
-    {
       "f": "F_CTRL1",
       "m": "M_CTRL1",
-      "scale": "CTRL"
-    },
-    {
-      "f": "F_CTRL2",
-      "m": "M_CTRL2",
       "scale": "CTRL"
     },
     {
@@ -165,18 +127,8 @@
       "scale": "BLAME"
     },
     {
-      "f": "F_BLAME2",
-      "m": "M_BLAME2",
-      "scale": "BLAME"
-    },
-    {
       "f": "F_COPE1",
       "m": "M_COPE1",
-      "scale": "COPE"
-    },
-    {
-      "f": "F_COPE2",
-      "m": "M_COPE2",
       "scale": "COPE"
     },
     {
@@ -190,11 +142,6 @@
       "scale": "SHAME"
     },
     {
-      "f": "F_SHAME2",
-      "m": "M_SHAME2",
-      "scale": "SHAME"
-    },
-    {
       "f": "F_GUILT1",
       "m": "M_GUILT1",
       "scale": "GUILT"
@@ -202,16 +149,6 @@
     {
       "f": "F_MOT1",
       "m": "M_MOT1",
-      "scale": "MOT"
-    },
-    {
-      "f": "F_MOT2",
-      "m": "M_MOT2",
-      "scale": "MOT"
-    },
-    {
-      "f": "F_MOT3",
-      "m": "M_MOT3",
       "scale": "MOT"
     },
     {
@@ -430,15 +367,7 @@
           ],
           "type": "single",
           "text": "Gender:"
-        }
-      ]
-    },
-    {
-      "id": "P_your_lifestyle_goal",
-      "section": "P",
-      "title": "Your lifestyle goal",
-      "kind": "items",
-      "items": [
+        },
         {
           "code": "P_GOALTYPE",
           "section": "P",
@@ -540,9 +469,9 @@
       ]
     },
     {
-      "id": "P_baseline_motivation",
+      "id": "P_about_you_and_setbacks",
       "section": "P",
-      "title": "Baseline motivation",
+      "title": "About you and setbacks",
       "kind": "items",
       "items": [
         {
@@ -567,78 +496,7 @@
           "scale": "MOT"
         },
         {
-          "code": "P_MOT2",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I intend to keep working on my goal over the next month.",
-          "scale": "MOT"
-        },
-        {
-          "code": "P_MOT3",
-          "section": "P",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I sometimes feel like giving up on this goal.",
-          "scale": "MOT"
-        }
-      ]
-    },
-    {
-      "id": "P_self_efficacy",
-      "section": "P",
-      "title": "Self-efficacy",
-      "kind": "items",
-      "items": [
-        {
           "code": "P_SE1",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I am confident I can stick with my goal even when it gets hard.",
-          "scale": "SE"
-        },
-        {
-          "code": "P_SE2",
           "section": "P",
           "required": true,
           "reverse": false,
@@ -659,35 +517,6 @@
           "scale": "SE"
         },
         {
-          "code": "P_SE3",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I am confident I can reach my goal.",
-          "scale": "SE"
-        }
-      ]
-    },
-    {
-      "id": "P_how_you_treat_yourself_after_setbacks",
-      "section": "P",
-      "title": "How you treat yourself after setbacks",
-      "kind": "items",
-      "items": [
-        {
           "code": "P_SC1",
           "section": "P",
           "required": true,
@@ -705,53 +534,11 @@
           "min": 1,
           "max": 7,
           "type": "likert",
-          "text": "When I fall short of a goal, I try to be kind to myself.",
+          "text": "When I slip up, I try to be kind to myself.",
           "scale": "SC"
         },
         {
           "code": "P_SC2",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "When I slip up, I remind myself that everyone has setbacks.",
-          "scale": "SC"
-        },
-        {
-          "code": "P_SC3",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "When I fail at something important, I try to keep things in perspective.",
-          "scale": "SC"
-        },
-        {
-          "code": "P_SC4",
           "section": "P",
           "required": true,
           "reverse": true,
@@ -772,56 +559,6 @@
           "scale": "SC"
         },
         {
-          "code": "P_SC5",
-          "section": "P",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "When I fall short, I feel like I am the only one who struggles this much.",
-          "scale": "SC"
-        },
-        {
-          "code": "P_SC6",
-          "section": "P",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "After a setback, I keep thinking about everything I did wrong.",
-          "scale": "SC"
-        }
-      ]
-    },
-    {
-      "id": "P_tendency_to_quit_after_a_slip",
-      "section": "P",
-      "title": "Tendency to quit after a slip",
-      "kind": "items",
-      "items": [
-        {
           "code": "P_QUIT1",
           "section": "P",
           "required": true,
@@ -839,59 +576,9 @@
           "min": 1,
           "max": 7,
           "type": "likert",
-          "text": "After one slip, I often think \"I've ruined it anyway\" and stop trying for a while.",
+          "text": "After one slip, I often give up on my goal for a while.",
           "scale": "QUIT"
         },
-        {
-          "code": "P_QUIT2",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "In the past, a single bad day has made me give up on a health goal.",
-          "scale": "QUIT"
-        },
-        {
-          "code": "P_QUIT3",
-          "section": "P",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "One setback usually doesn't change my plans.",
-          "scale": "QUIT"
-        }
-      ]
-    },
-    {
-      "id": "P_attitudes_toward_ai_feedback",
-      "section": "P",
-      "title": "Attitudes toward AI feedback",
-      "kind": "items",
-      "items": [
         {
           "code": "P_AI1",
           "section": "P",
@@ -910,64 +597,8 @@
           "min": 1,
           "max": 7,
           "type": "likert",
-          "text": "I would be comfortable getting feedback on my habits from an AI coach.",
+          "text": "I would trust advice about my habits from an AI coach.",
           "scale": "AI"
-        },
-        {
-          "code": "P_AI2",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I trust AI tools to give helpful advice about health habits.",
-          "scale": "AI"
-        },
-        {
-          "code": "P_AIUSE",
-          "section": "P",
-          "required": true,
-          "reverse": false,
-          "options": [
-            {
-              "value": "Never",
-              "label": "Never",
-              "text_entry": false
-            },
-            {
-              "value": "Rarely",
-              "label": "Rarely",
-              "text_entry": false
-            },
-            {
-              "value": "Monthly",
-              "label": "Monthly",
-              "text_entry": false
-            },
-            {
-              "value": "Weekly",
-              "label": "Weekly",
-              "text_entry": false
-            },
-            {
-              "value": "Daily",
-              "label": "Daily",
-              "text_entry": false
-            }
-          ],
-          "type": "single",
-          "text": "How often do you use AI chatbots (e.g. ChatGPT, Claude)?"
         }
       ]
     },
@@ -1080,9 +711,9 @@
       ]
     },
     {
-      "id": "M_appraisal_of_the_setback",
+      "id": "M_how_you_see_this_setback",
       "section": "M",
-      "title": "Appraisal of the setback",
+      "title": "How you see this setback",
       "kind": "items",
       "items": [
         {
@@ -1104,30 +735,7 @@
           "max": 7,
           "type": "likert",
           "text": "This kind of setback will keep happening to me.",
-          "scale": "STAB",
-          "construct": "Stability"
-        },
-        {
-          "code": "M_STAB2",
-          "section": "M",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "This setback was a one-time thing.",
-          "scale": "STAB",
-          "construct": "Stability"
+          "scale": "STAB"
         },
         {
           "code": "M_CTRL1",
@@ -1148,30 +756,7 @@
           "max": 7,
           "type": "likert",
           "text": "I can control whether this happens again.",
-          "scale": "CTRL",
-          "construct": "Controllability"
-        },
-        {
-          "code": "M_CTRL2",
-          "section": "M",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "Whether I slip again is mostly out of my hands.",
-          "scale": "CTRL",
-          "construct": "Controllability"
+          "scale": "CTRL"
         },
         {
           "code": "M_ATTN",
@@ -1216,30 +801,7 @@
           "max": 7,
           "type": "likert",
           "text": "This setback happened because of who I am as a person.",
-          "scale": "BLAME",
-          "construct": "Self-blame / locus"
-        },
-        {
-          "code": "M_BLAME2",
-          "section": "M",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "This setback was mostly caused by my situation that day, not by me.",
-          "scale": "BLAME",
-          "construct": "Self-blame / locus"
+          "scale": "BLAME"
         },
         {
           "code": "M_COPE1",
@@ -1260,30 +822,7 @@
           "max": 7,
           "type": "likert",
           "text": "I know what I can do to get back on track.",
-          "scale": "COPE",
-          "construct": "Coping potential"
-        },
-        {
-          "code": "M_COPE2",
-          "section": "M",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I have what it takes to recover from this setback.",
-          "scale": "COPE",
-          "construct": "Coping potential"
+          "scale": "COPE"
         },
         {
           "code": "M_GLOB1",
@@ -1304,17 +843,8 @@
           "max": 7,
           "type": "likert",
           "text": "This setback means I am failing at my goal overall.",
-          "scale": "GLOB",
-          "construct": "Globality"
-        }
-      ]
-    },
-    {
-      "id": "M_shame_and_guilt_right_now",
-      "section": "M",
-      "title": "Shame and guilt right now",
-      "kind": "items",
-      "items": [
+          "scale": "GLOB"
+        },
         {
           "code": "M_SHAME1",
           "section": "M",
@@ -1332,38 +862,6 @@
           "scale": "SHAME"
         },
         {
-          "code": "M_SHAME2",
-          "section": "M",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Not at all",
-            "7": "Very much"
-          },
-          "scale_kind": "amount",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I want to hide or avoid thinking about my goal.",
-          "scale": "SHAME"
-        },
-        {
-          "code": "M_SHAME3",
-          "section": "M",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Not at all",
-            "7": "Very much"
-          },
-          "scale_kind": "amount",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I feel small or worthless.",
-          "scale": "SHAME"
-        },
-        {
           "code": "M_GUILT1",
           "section": "M",
           "required": true,
@@ -1376,49 +874,9 @@
           "min": 1,
           "max": 7,
           "type": "likert",
-          "text": "I regret what I did and wish I had acted differently.",
+          "text": "I regret what I did and want to make up for it.",
           "scale": "GUILT"
         },
-        {
-          "code": "M_GUILT2",
-          "section": "M",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Not at all",
-            "7": "Very much"
-          },
-          "scale_kind": "amount",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I want to make up for this slip.",
-          "scale": "GUILT"
-        },
-        {
-          "code": "M_GUILT3",
-          "section": "M",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Not at all",
-            "7": "Very much"
-          },
-          "scale_kind": "amount",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I feel bad about what I did, not about who I am.",
-          "scale": "GUILT"
-        }
-      ]
-    },
-    {
-      "id": "M_motivation_right_now_before_feedback",
-      "section": "M",
-      "title": "Motivation right now, before feedback",
-      "kind": "items",
-      "items": [
         {
           "code": "M_MOT1",
           "section": "M",
@@ -1438,48 +896,6 @@
           "max": 7,
           "type": "likert",
           "text": "Right now, I feel motivated to keep working on my goal.",
-          "scale": "MOT"
-        },
-        {
-          "code": "M_MOT2",
-          "section": "M",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "Right now, I feel like giving up on this goal.",
-          "scale": "MOT"
-        },
-        {
-          "code": "M_MOT3",
-          "section": "M",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I plan to do my next planned healthy action as usual.",
           "scale": "MOT"
         },
         {
@@ -1524,28 +940,6 @@
           "construct": "Appraisal after this message"
         },
         {
-          "code": "F_STAB2",
-          "section": "F",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "After reading this message, I see this setback as a one-time thing.",
-          "scale": "STAB",
-          "construct": "Appraisal after this message"
-        },
-        {
           "code": "F_CTRL1",
           "section": "F",
           "required": true,
@@ -1564,28 +958,6 @@
           "max": 7,
           "type": "likert",
           "text": "After reading this message, I feel I can control whether this happens again.",
-          "scale": "CTRL",
-          "construct": "Appraisal after this message"
-        },
-        {
-          "code": "F_CTRL2",
-          "section": "F",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "After reading this message, whether I slip again feels mostly out of my hands.",
           "scale": "CTRL",
           "construct": "Appraisal after this message"
         },
@@ -1612,28 +984,6 @@
           "construct": "Appraisal after this message"
         },
         {
-          "code": "F_BLAME2",
-          "section": "F",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "After reading this message, I see this setback as mostly caused by my situation that day.",
-          "scale": "BLAME",
-          "construct": "Appraisal after this message"
-        },
-        {
           "code": "F_COPE1",
           "section": "F",
           "required": true,
@@ -1652,28 +1002,6 @@
           "max": 7,
           "type": "likert",
           "text": "After reading this message, I know what I can do to get back on track.",
-          "scale": "COPE",
-          "construct": "Appraisal after this message"
-        },
-        {
-          "code": "F_COPE2",
-          "section": "F",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "After reading this message, I feel I have what it takes to recover.",
           "scale": "COPE",
           "construct": "Appraisal after this message"
         },
@@ -1717,23 +1045,6 @@
           "construct": "Feelings after this message"
         },
         {
-          "code": "F_SHAME2",
-          "section": "F",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Not at all",
-            "7": "Very much"
-          },
-          "scale_kind": "amount",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I want to hide or avoid thinking about my goal.",
-          "scale": "SHAME",
-          "construct": "Feelings after this message"
-        },
-        {
           "code": "F_GUILT1",
           "section": "F",
           "required": true,
@@ -1773,50 +1084,6 @@
           "construct": "Motivation after this message"
         },
         {
-          "code": "F_MOT2",
-          "section": "F",
-          "required": true,
-          "reverse": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "This message makes me feel like giving up.",
-          "scale": "MOT",
-          "construct": "Motivation after this message"
-        },
-        {
-          "code": "F_MOT3",
-          "section": "F",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "After this message, I plan to do my next planned healthy action as usual.",
-          "scale": "MOT",
-          "construct": "Motivation after this message"
-        },
-        {
           "code": "F_INTENT",
           "section": "F",
           "required": true,
@@ -1847,50 +1114,7 @@
           "min": 1,
           "max": 7,
           "type": "likert",
-          "text": "This message responded to how I actually see my setback.",
-          "construct": "How the message came across"
-        },
-        {
-          "code": "F_TAIL2",
-          "section": "F",
-          "required": true,
-          "reverse": true,
-          "manipulation_check": true,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "This message could have been sent to anyone.",
-          "construct": "How the message came across"
-        },
-        {
-          "code": "F_EMP1",
-          "section": "F",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "This message felt understanding.",
+          "text": "This message responded to how I actually see my setback, not just to anyone's setback.",
           "construct": "How the message came across"
         },
         {
@@ -1911,7 +1135,7 @@
           "min": 1,
           "max": 7,
           "type": "likert",
-          "text": "This message felt warm and supportive.",
+          "text": "This message felt warm and understanding.",
           "construct": "How the message came across"
         },
         {
@@ -1978,27 +1202,6 @@
           "construct": "How the message came across"
         },
         {
-          "code": "F_CRED1",
-          "section": "F",
-          "required": true,
-          "reverse": false,
-          "anchors": {
-            "1": "Strongly disagree",
-            "2": "Disagree",
-            "3": "Somewhat disagree",
-            "4": "Neither agree nor disagree",
-            "5": "Somewhat agree",
-            "6": "Agree",
-            "7": "Strongly agree"
-          },
-          "scale_kind": "agree",
-          "min": 1,
-          "max": 7,
-          "type": "likert",
-          "text": "I would trust advice from a coach that writes like this.",
-          "construct": "How the message came across"
-        },
-        {
           "code": "F_OPEN",
           "section": "F",
           "required": false,
@@ -2033,15 +1236,7 @@
           "reverse": false,
           "type": "text",
           "text": "Briefly, why did you rank your top message first?"
-        }
-      ]
-    },
-    {
-      "id": "Z_attention_and_quality_checks",
-      "section": "Z",
-      "title": "Attention and quality checks",
-      "kind": "items",
-      "items": [
+        },
         {
           "code": "Z_ATTN2",
           "section": "Z",
@@ -2112,7 +1307,7 @@
   ],
   "texts": {
     "study_title": "Changing How Setbacks Feel",
-    "consent_body": "This survey is part of a graduate class project for an Affective Computing course at Northeastern University. It is not published research. You will describe a recent setback with a lifestyle goal, read four short messages written by AI, and answer questions about them. It takes about 15–20 minutes. Participation is voluntary, and you can stop at any time by closing the page. We do not collect your name or email. Your responses will be used only for this class project and deleted when the course ends. Some questions ask about difficult feelings after a setback; you can skip any optional question you are not comfortable answering. The setback description is needed to write your messages. Questions: [team contact email].",
+    "consent_body": "This survey is part of a graduate class project for an Affective Computing course at Northeastern University. It is not published research. You will describe a recent setback with a lifestyle goal, read four short messages written by AI, and answer questions about them. It takes about 15–20 minutes. Participation is voluntary, and you can stop at any time by closing the page. We do not collect your name or email. Your responses will be used only for this class project and deleted when the course ends. Some questions ask about difficult feelings after a setback; you can skip any optional question you are not comfortable answering. The setback description is needed to write your messages. Questions: machavolu.r@northeastern.edu.",
     "declined": "You chose not to take part. Thank you for your time. You can close this window.",
     "screened_out": "Thank you for your interest. Based on your answers, this study is not a good fit for you right now. We appreciate your time. You can close this window.",
     "support_resources_title": "Support resources",
@@ -2122,7 +1317,7 @@
     "generation_error": "Sorry, something went wrong while preparing your messages. Please try again in a moment. If this keeps happening, contact the project team.",
     "f_instruction": "Imagine your AI coach sent you this message right after the setback you described. Read it, then answer the questions.",
     "compare_instruction": "Here are the four messages you read about your setback.",
-    "debrief": "Thank you. In this study the four messages were written by AI in four styles: neutral, strict, generally encouraging, and encouraging in a way tailored to how you described your setback. We are studying which style best helps people keep going after a slip. Setbacks are a normal part of any lifestyle change. If this study brought up difficult feelings about eating, exercise or yourself, please reach out to someone you trust or a health professional. This was a class project, and your responses will be deleted when the course ends. Questions: [team contact email].",
+    "debrief": "Thank you. In this study the four messages were written by AI in four styles: neutral, strict, generally encouraging, and encouraging in a way tailored to how you described your setback. We are studying which style best helps people keep going after a slip. Setbacks are a normal part of any lifestyle change. If this study brought up difficult feelings about eating, exercise or yourself, please reach out to someone you trust or a health professional. This was a class project, and your responses will be deleted when the course ends. Questions: machavolu.r@northeastern.edu.",
     "scale_instructions": {
       "agree": "How much do you agree or disagree with each statement?",
       "amount": "How true is each statement for you?"

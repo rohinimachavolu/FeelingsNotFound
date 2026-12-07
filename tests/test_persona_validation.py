@@ -17,39 +17,39 @@ def state_for(survey, step, messages=None):
 
 
 def test_valid_answers_pass(survey):
-    st = state_for(survey, "M_motivation_right_now_before_feedback")
-    clean, errors = personas.validate_persona_answers(survey, st, '{"M_INTENT": 50, "M_MOT1": 5, "M_MOT2": 6, "M_MOT3": 2}')
-    assert errors == {} and clean == {"M_INTENT": 50, "M_MOT1": 5, "M_MOT2": 6, "M_MOT3": 2}
+    st = state_for(survey, "P_about_you_and_setbacks")
+    clean, errors = personas.validate_persona_answers(survey, st, '{"P_MOT1": 5, "P_SE1": 4, "P_SC1": 3, "P_SC2": 6, "P_QUIT1": 2, "P_AI1": 4}')
+    assert errors == {} and clean == {"P_MOT1": 5, "P_SE1": 4, "P_SC1": 3, "P_SC2": 6, "P_QUIT1": 2, "P_AI1": 4}
 
 
 def test_code_fences_are_tolerated(survey):
-    st = state_for(survey, "M_motivation_right_now_before_feedback")
-    _, errors = personas.validate_persona_answers(survey, st, '```json\n{"M_INTENT": 50, "M_MOT1": 5, "M_MOT2": 6, "M_MOT3": 2}\n```')
+    st = state_for(survey, "P_about_you_and_setbacks")
+    _, errors = personas.validate_persona_answers(survey, st, '```json\n{"P_MOT1": 5, "P_SE1": 4, "P_SC1": 3, "P_SC2": 6, "P_QUIT1": 2, "P_AI1": 4}\n```')
     assert errors == {}
 
 
 @pytest.mark.parametrize("payload,bad", [
-    ({"M_INTENT": 50, "M_MOT1": 5, "M_MOT2": 6}, "M_MOT3"),                           # missing required
-    ({"M_INTENT": 50, "M_MOT1": 5, "M_MOT2": 6, "M_MOT3": 9}, "M_MOT3"),              # out of range
-    ({"M_INTENT": 50, "M_MOT1": 5, "M_MOT2": 6, "M_MOT3": "2"}, "M_MOT3"),            # string, not integer
-    ({"M_INTENT": 50, "M_MOT1": 5, "M_MOT2": 6, "M_MOT3": 2.5}, "M_MOT3"),            # not an integer
-    ({"M_INTENT": 50, "M_MOT1": 5, "M_MOT2": 6, "M_MOT3": 2, "P_XYZ": 1}, "P_XYZ"),   # unknown code
+    ({"P_MOT1": 5, "P_SE1": 4, "P_SC1": 3, "P_SC2": 6, "P_QUIT1": 2}, "P_AI1"),                           # missing required
+    ({"P_MOT1": 5, "P_SE1": 4, "P_SC1": 3, "P_SC2": 6, "P_QUIT1": 2, "P_AI1": 9}, "P_AI1"),              # out of range
+    ({"P_MOT1": 5, "P_SE1": 4, "P_SC1": 3, "P_SC2": 6, "P_QUIT1": 2, "P_AI1": "2"}, "P_AI1"),            # string, not integer
+    ({"P_MOT1": 5, "P_SE1": 4, "P_SC1": 3, "P_SC2": 6, "P_QUIT1": 2, "P_AI1": 4.5}, "P_AI1"),            # not an integer
+    ({"P_MOT1": 5, "P_SE1": 4, "P_SC1": 3, "P_SC2": 6, "P_QUIT1": 2, "P_AI1": 4, "P_XYZ": 1}, "P_XYZ"),   # unknown code
 ])
 def test_invalid_likert(survey, payload, bad):
-    _, errors = personas.validate_persona_answers(survey, state_for(survey, "M_motivation_right_now_before_feedback"), json.dumps(payload))
+    _, errors = personas.validate_persona_answers(survey, state_for(survey, "P_about_you_and_setbacks"), json.dumps(payload))
     assert bad in errors
 
 
 def test_invalid_choice_text_and_rank(survey):
     _, e = personas.validate_persona_answers(survey, state_for(survey, "P_background"),
-                                             json.dumps({"P_AGE": "30", "P_GENDER": "Woman"}))
+                                             json.dumps({"P_AGE": "30", "P_GENDER": "Woman", "P_GOALTYPE": "Sleep", "P_GOALTEXT": "Sleep by 11.", "P_GOALLEN": "2–4 weeks", "P_GOALIMP": 6}))
     assert "P_AGE" in e
     _, e = personas.validate_persona_answers(survey, state_for(survey, "M_setback_recall"),
                                              json.dumps({"M_TEXT": "too short", "M_WHEN": "Today", "M_EMO": ["Sad", "Bored"]}))
     assert "M_TEXT" in e and "M_EMO" in e
     msgs = [{"label": l, "text": "x"} for l in "ABCD"]
     st = {"step": "Z_comparing_the_four_messages", "kind": "compare", "messages": msgs}
-    base = {"Z_WHY": "It felt personal."}
+    base = {"Z_WHY": "It felt personal.", "Z_ATTN2": "Exercise", "Z_HONEST": "Yes"}
     _, e = personas.validate_persona_answers(survey, st, json.dumps({**base, "Z_RANK": {"A": 1, "B": 1, "C": 3, "D": 4}}))
     assert "Z_RANK" in e
     _, e = personas.validate_persona_answers(survey, st, json.dumps({**base, "Z_RANK": {"A": 1, "B": 2, "C": 3, "D": 4}}))
@@ -57,7 +57,7 @@ def test_invalid_choice_text_and_rank(survey):
 
 
 def test_not_json(survey):
-    clean, e = personas.validate_persona_answers(survey, state_for(survey, "M_motivation_right_now_before_feedback"), "I'd say about a five.")
+    clean, e = personas.validate_persona_answers(survey, state_for(survey, "P_about_you_and_setbacks"), "I'd say about a five.")
     assert clean is None and "_json" in e
 
 

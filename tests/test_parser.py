@@ -17,7 +17,7 @@ def test_committed_config_matches_markdown():
 def test_item_codes_and_branching():
     cfg = parse_markdown((ROOT / "docs" / "survey_items.md").read_text(encoding="utf-8"))
     items = {it["code"]: it for p in cfg["pages"] for it in p["items"]}
-    assert len(items) == 80
+    assert len(items) == 48
     assert items["P_SCR3"]["support_if"] == ["Yes"]
     assert items["P_SCR4"]["end_if"] == ["No"]
     assert items["M_TEXT"]["min_chars"] == 80
@@ -25,6 +25,6 @@ def test_item_codes_and_branching():
     assert items["M_EMO"]["type"] == "multi"
     assert items["P_GOALIMP"]["scale_kind"] == "custom"  # no "how you feel" header above a standalone question
     assert items["F_OPEN"]["required"] is False
-    appraisal = next(p for p in cfg["pages"] if p["id"] == "M_appraisal_of_the_setback")
+    appraisal = next(p for p in cfg["pages"] if p["id"] == "M_how_you_see_this_setback")
     codes = [it["code"] for it in appraisal["items"]]
-    assert codes.index("M_ATTN") == codes.index("M_CTRL2") + 1 and codes.index("M_BLAME1") == codes.index("M_ATTN") + 1
+    assert codes.index("M_ATTN") == codes.index("M_CTRL1") + 1 and codes.index("M_BLAME1") == codes.index("M_ATTN") + 1

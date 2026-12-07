@@ -30,7 +30,7 @@ SCALE_CODE_RE = re.compile(r"^([PMFZ])_([A-Z]+?)(\d+)$")
 MESSAGE_LABELS = ["A", "B", "C", "D"]
 
 # Participant-facing defaults for text the markdown does not supply.
-# "[team contact email]" is the only placeholder left to fill in.
+# Contact email is filled in below.
 DEFAULT_TEXTS = {
     "study_title": "Changing How Setbacks Feel",
     "consent_body": (
@@ -41,7 +41,7 @@ DEFAULT_TEXTS = {
         "name or email. Your responses will be used only for this class project and deleted when the course "
         "ends. Some questions ask about difficult feelings after a setback; you can skip any optional question "
         "you are not comfortable answering. The setback description is needed to write your messages. "
-        "Questions: [team contact email]."
+        "Questions: machavolu.r@northeastern.edu."
     ),
     "declined": "You chose not to take part. Thank you for your time. You can close this window.",
     "screened_out": (
@@ -341,6 +341,8 @@ def parse_markdown(md: str) -> dict:
                 construct = title
                 continue
             block_scale = block_scale_from_header(rest)
+            if "same page" in rest and page is not None:
+                continue  # this block's items go on the previous block's page
             kind = "compare" if section == "Z" and "side by side" in rest else "items"
             page = new_page(f"{section}_{slug(title)}", title, kind=kind)
             if "ends the study" in rest:

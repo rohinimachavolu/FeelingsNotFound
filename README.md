@@ -55,9 +55,7 @@ Participant-facing text that the markdown doesn't contain lives in `survey.json 
 - the screen-out and decline pages;
 - optional page titles and instructions.
 
-**Before launch, replace `[team contact email]`.** It is the only placeholder, and it appears in two places:
-- `backend/config/survey.json` → `texts.consent_body` (end of the consent text);
-- `docs/survey_items.md` → the Debrief paragraph (last line). Then re-run the parser so it reaches `survey.json` → `texts.debrief`.
+The contact email (in `texts.consent_body` in `survey.json` and in the Debrief paragraph of `docs/survey_items.md`) is filled in. To change it, edit both and re-run the parser.
 
 The support-resources text (`texts.support_resources`) appears on three pages: the P_SCR3 = Yes page, the safety-flag page, and below the debrief.
 
@@ -67,7 +65,7 @@ The parser derives everything else from the markdown:
 - F↔M change-score pairs (same suffix);
 - the attention-check rules;
 - the screening branches;
-- the M_ATTN placement between M_CTRL2 and M_BLAME1.
+- the M_ATTN placement between M_CTRL1 and M_BLAME1.
 
 ## 3. Running the app
 
@@ -163,7 +161,7 @@ The tests cover:
 - persona JSON validation, re-asks, and that personas never see condition names;
 - branching, the safety stop, generation retries and the error page, the length regeneration, and admin auth;
 - Latin-square rows assigned only at generation (screened-out, safety-stopped, abandoned and failed sessions don't use one);
-- the debrief support text, "Delete all data", and that `[team contact email]` is the only placeholder left;
+- the debrief support text, "Delete all data", and that no contact-email placeholder is left;
 - markdown/config sync.
 
 ## 8. Deploying (Render or Railway)
