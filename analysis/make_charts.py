@@ -2,7 +2,7 @@
 
     python3 analysis/make_charts.py path/to/long.csv
 
-Reads the admin page's Long-format export (one row per participant x message style) and writes PNGs
+Reads the admin page's Long-format export (one row per participant x message style) and writes ten PNGs
 to a "charts" folder next to the CSV (outside the repo, so results are never committed). Participants who failed the attention check (M_ATTN != 3) are excluded.
 With this sample size the charts are descriptive: they show patterns, not statistical tests.
 """
@@ -237,6 +237,161 @@ def order_effect(rows, n, fname):
     save(fig, fname)
 
 
+# ---- hypothesis charts (H1-H3 from the proposal deck) -----------------------------------------
+MARKER = {"NEUTRAL": "o", "STRICT": "s", "GENERIC_ENCOURAGING": "^", "APPRAISAL_TAILORED": "D"}
+HELPFUL = {"STAB": -1, "CTRL": 1, "BLAME": -1, "COPE": 1, "GLOB": -1}  # sign that counts as improvement
+
+
+def appraisal_improvement(r):
+    """Mean helpful change across the five appraisals (positive = saw the setback in a healthier way)."""
+    return mean(sign * float(r[f"CHG_{d}1"]) for d, sign in HELPFUL.items())
+
+
+def per_person(rows, style, col):
+    return {r["participant_id"]: float(r[col]) for r in rows if r["condition"] == style and r[col] != ""}
+
+
+def h1_encouraging(rows, n, fname):
+    pids = sorted({r["participant_id"] for r in rows}, key=int)
+    g = {s: per_person(rows, s, "F_MOT1") for s in STYLES}
+    non = [mean([g["NEUTRAL"][p], g["STRICT"][p]]) for p in pids]
+    enc = [mean([g["GENERIC_ENCOURAGING"][p], g["APPRAISAL_TAILORED"][p]]) for p in pids]
+    up = sum(e > o for e, o in zip(enc, non))
+    down = sum(e < o for e, o in zip(enc, non))
+    fig, ax = plt.subplots(figsize=(7, 5.6))
+    fig.subplots_adjust(top=0.79, bottom=0.14, left=0.13, right=0.9)
+    title(fig, "H1: Encouraging vs. not encouraging",
+          f"Motivation after the message (1–7). Each person's average of the two styles in each group, n = {n}")
+    for o, e in zip(non, enc):
+        ax.plot([0, 1], [o, e], color=MUTED, alpha=0.45, lw=1, zorder=1)
+    for x, vals, col in ((0, non, "#898781"), (1, enc, "#2a78d6")):
+        c, seen = Counter(vals), Counter()
+        for v in vals:
+            k = seen[v]
+            seen[v] += 1
+            ax.scatter(x + (k - (c[v] - 1) / 2) * 0.05, v, s=64, color=col, edgecolor=SURFACE, linewidth=2, zorder=3)
+        m = mean(vals)
+        ax.plot([x - 0.18, x + 0.18], [m, m], color=INK, lw=2.5, solid_capstyle="round", zorder=4)
+        ax.text(x + 0.22, m, f"{m:.1f}", va="center", fontsize=11.5, fontweight="semibold")
+    ax.set_xticks([0, 1], ["Neutral + Strict", "Generic + Tailored\n(encouraging)"])
+    ax.tick_params(axis="x", length=0, labelsize=11.5, labelcolor=INK)
+    ax.set_xlim(-0.4, 1.5)
+    ax.set_ylim(0.5, 7.5)
+    ax.set_yticks(range(1, 8))
+    ax.set_ylabel("Motivated to keep going (1–7)")
+    ax.grid(axis="x", visible=False)
+    ax.text(1.0, 0.02, f"Encouraging higher for {up} people, lower for {down}, tied for {n - up - down}",
+            transform=ax.transAxes, ha="right", fontsize=10, color=INK2)
+    save(fig, fname)
+
+
+def h2_tailored_minus_generic(rows, n, fname):
+    pids = sorted({r["participant_id"] for r in rows}, key=int)
+    panels = [("F_MOT1", "Motivation (1–7 points)", 7), ("F_INTENT", "Likelihood of next action (percentage points)", 100)]
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.2), sharey=True)
+    fig.subplots_adjust(top=0.74, bottom=0.13, left=0.1, right=0.97, wspace=0.12)
+    title(fig, "H2: Did the tailored message beat the generic one?",
+          f"Tailored minus Generic encouraging, one row per person, n = {n}. "
+          "Right of 0 = tailored scored higher.")
+    for ax, (col, label, lim) in zip(axes, panels):
+        t, g = per_person(rows, "APPRAISAL_TAILORED", col), per_person(rows, "GENERIC_ENCOURAGING", col)
+        diffs = sorted((t[p] - g[p] for p in pids), reverse=True)
+        for y, d in enumerate(diffs):
+            style = "APPRAISAL_TAILORED" if d > 0 else "GENERIC_ENCOURAGING" if d < 0 else None
+            ax.plot([0, d], [y, y], color=AXIS, lw=2, zorder=1, solid_capstyle="round")
+            ax.scatter(d, y, s=72, color=COLOR[style] if style else MUTED, edgecolor=SURFACE, linewidth=2, zorder=3,
+                       marker=MARKER[style] if style else "o")
+            if d:
+                ax.text(d + (0.03 if d > 0 else -0.03) * lim, y, f"{d:+.0f}", va="center",
+                        ha="left" if d > 0 else "right", fontsize=10)
+        ax.axvline(0, color=INK2, lw=1, zorder=2)
+        ax.set_xlim(-lim * 0.9, lim * 0.9)
+        ax.set_title(label, fontsize=11.5)
+        ax.grid(axis="y", visible=False)
+        ax.set_yticks(range(len(diffs)), [f"Person {i + 1}" for i in range(len(diffs))])
+        ax.tick_params(axis="y", length=0)
+        ax.invert_yaxis() if ax is axes[0] else None
+        m = mean(diffs)
+        ax.text(1.0, -0.12, f"Average {m:+.1f}", transform=ax.transAxes, ha="right", fontsize=10, color=INK2)
+    axes[0].legend(handles=[Line2D([], [], marker=MARKER["APPRAISAL_TAILORED"], ls="", ms=8, color=COLOR["APPRAISAL_TAILORED"],
+                                   label="Tailored higher"),
+                            Line2D([], [], marker=MARKER["GENERIC_ENCOURAGING"], ls="", ms=8, color=COLOR["GENERIC_ENCOURAGING"],
+                                   label="Generic higher"),
+                            Line2D([], [], marker="o", ls="", ms=8, color=MUTED, label="Tie")],
+                   loc="lower left", bbox_to_anchor=(0, 1.08), ncol=3, fontsize=10, labelcolor=INK2)
+    save(fig, fname)
+
+
+def h3_mechanism(rows, n, fname):
+    import numpy as np
+
+    x = np.array([appraisal_improvement(r) for r in rows])
+    y = np.array([float(r["CHG_MOT1"]) for r in rows])
+    r_all = np.corrcoef(x, y)[0, 1]
+    pm = defaultdict(list)
+    for r, xi, yi in zip(rows, x, y):
+        pm[r["participant_id"]].append((xi, yi))
+    xw = np.array([xi - mean(a for a, _ in pm[r["participant_id"]]) for r, xi in zip(rows, x)])
+    yw = np.array([yi - mean(b for _, b in pm[r["participant_id"]]) for r, yi in zip(rows, y)])
+    r_within = np.corrcoef(xw, yw)[0, 1]
+    fig, ax = plt.subplots(figsize=(9, 6.4))
+    fig.subplots_adjust(top=0.76, bottom=0.12, left=0.11, right=0.97)
+    title(fig, "H3: When a message improved how people saw the setback, motivation rose too",
+          f"One point per person per message (n = {n} people, {len(rows)} messages). "
+          f"Correlation r = {r_all:.2f} overall, {r_within:.2f} within the same person.\n"
+          "Line = best-fit trend. Points are spread slightly so overlapping ones show.")
+    slope, icpt = np.polyfit(x, y, 1)
+    xs = np.array([x.min() - 0.2, x.max() + 0.2])
+    ax.plot(xs, slope * xs + icpt, color=INK2, lw=1.5, zorder=2)
+    rng = np.random.default_rng(0)
+    for s in STYLES:
+        idx = [i for i, r in enumerate(rows) if r["condition"] == s]
+        ax.scatter(x[idx] + rng.uniform(-0.05, 0.05, len(idx)), y[idx] + rng.uniform(-0.12, 0.12, len(idx)),
+                   s=70, marker=MARKER[s], color=COLOR[s], edgecolor=SURFACE, linewidth=1.5, zorder=3, label=FLAT[s])
+    ax.axhline(0, color=AXIS, lw=1, zorder=1)
+    ax.axvline(0, color=AXIS, lw=1, zorder=1)
+    ax.set_xlabel("Appraisal improvement after the message (average helpful change across 5 appraisals)")
+    ax.set_ylabel("Change in motivation (after − before)")
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=4, fontsize=10, labelcolor=INK2, handletextpad=0.3)
+    save(fig, fname)
+
+
+def backfire(rows, n, fname):
+    fig, ax = plt.subplots(figsize=(8, 6.4))
+    fig.subplots_adjust(top=0.8, bottom=0.12, left=0.12, right=0.95)
+    title(fig, "Backfire check: judgmental vs. too soft",
+          f"Average rating for each style (1–7), n = {n}. Bottom-left is best: neither judgmental nor hollow.")
+    ax.axvline(4, color=AXIS, lw=1)
+    ax.axhline(4, color=AXIS, lw=1)
+    placed = []
+    for s in STYLES:
+        jx = mean(per_person(rows, s, "F_JUDG1").values())
+        hy = mean(per_person(rows, s, "F_HOLL1").values())
+        ax.scatter(jx, hy, s=150, marker=MARKER[s], color=COLOR[s], edgecolor=SURFACE, linewidth=2, zorder=3)
+        placed.append((s, jx, hy))
+    # Label offsets: points that sit close together get labels pushed above / below instead of to the right.
+    for s, jx, hy in placed:
+        near = [o for o in placed if o[0] != s and abs(o[1] - jx) < 0.6 and abs(o[2] - hy) < 0.6]
+        if near:
+            above = hy >= max(o[2] for o in near)
+            off, va = ((14, 14), "bottom") if above else ((14, -14), "top")
+        else:
+            off, va = (14, 0), "center"
+        ax.annotate(f"{FLAT[s]} ({jx:.1f}, {hy:.1f})", (jx, hy), xytext=off, textcoords="offset points",
+                    va=va, fontsize=10.5, color=INK)
+    ax.text(6.9, 6.9, "Harsh and empty", ha="right", va="top", fontsize=10, color=MUTED)
+    ax.text(1.1, 6.9, "Too soft / hollow", ha="left", va="top", fontsize=10, color=MUTED)
+    ax.text(6.9, 1.1, "Too judgmental", ha="right", va="bottom", fontsize=10, color=MUTED)
+    ax.text(1.1, 1.1, "Lands well", ha="left", va="bottom", fontsize=10, color=MUTED)
+    ax.set_xlim(1, 7)
+    ax.set_ylim(1, 7)
+    ax.set_xticks(range(1, 8))
+    ax.set_yticks(range(1, 8))
+    ax.set_xlabel("\"This message felt judgmental\"")
+    ax.set_ylabel("\"This message felt hollow or too soft\"")
+    save(fig, fname)
+
+
 def main():
     global OUT
     if len(sys.argv) != 2:
@@ -261,6 +416,10 @@ def main():
     perception(rows, n, "04_how_messages_came_across.png")
     ranking(rows, n, "05_ranking_by_style.png")
     order_effect(rows, n, "06_order_check.png")
+    h1_encouraging(rows, n, "07_H1_encouraging_vs_not.png")
+    h2_tailored_minus_generic(rows, n, "08_H2_tailored_minus_generic.png")
+    h3_mechanism(rows, n, "09_H3_appraisal_vs_motivation.png")
+    backfire(rows, n, "10_backfire_judged_vs_hollow.png")
 
 
 if __name__ == "__main__":
